@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        padding: 20px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1100px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .contact-info {
+        padding: 50px;
+        color: white;
+      }
+
+      .contact-info h1 {
+        font-size: 42px;
+        margin-bottom: 20px;
+      }
+
+      .contact-info p {
+        line-height: 1.8;
+        color: #d1d5db;
+      }
+
+      .info-box {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-top: 30px;
+        font-size: 18px;
+      }
+
+      .info-box span {
+        font-size: 24px;
+      }
+
+      .info-box span a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .info-box img {
+        width: 30px;
+        height: 30px;
+        transition: 0.3s;
+      }
+
+      .info-box img:hover {
+        transform: translateX(-5px);
+      }
+
+      .info-box span a:hover {
+        color: #2563eb;
+      }
+
+      .contact-form {
+        background: white;
+        padding: 50px;
+      }
+
+      .input-group {
+        margin-bottom: 20px;
+      }
+
+      .input-group input,
+      .input-group textarea {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        outline: none;
+        border-radius: 10px;
+        background: #f1f5f9;
+        font-size: 16px;
+        transition: 0.3s;
+      }
+
+      .input-group input:hover,
+      .input-group textarea:hover {
+        background: #e2e8f0;
+      }
+
+      .input-group input:focus,
+      .input-group textarea:focus {
+        box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+      }
+
+      .counter {
+        text-align: right;
+        margin-top: 5px;
+        color: #666;
+        font-size: 14px;
+      }
+
+      button {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        background: #2563eb;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+      }
+
+      small {
+        color: red;
+        display: block;
+        margin-top: 5px;
+      }
+
+      .popup {
+        position: fixed;
+        top: 30px;
+        right: -300px;
+        opacity: 0;
+        background: #22c55e;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        transition: 0.5s;
+        font-weight: bold;
+      }
+
+      .popup.show {
+        right: 30px;
+        opacity: 1;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-info,
+        .contact-form {
+          padding: 30px;
+        }
+
+        .contact-info h1 {
+          font-size: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="contact-info">
+        <h1>Get In Touch</h1>
+
+        <p>
+          We would love to hear from you. Send us a message and we'll respond as
+          soon as possible.
+        </p>
+
+        <div class="info-box">
+          <span>📍</span>
+          <p>Karachi, Pakistan</p>
+        </div>
+
+        <div class="info-box">
+          <span>
+            <a href="tel:+923153506865">📞</a>
+          </span>
+          <p>+92 3153506865</p>
+        </div>
+
+        <div class="info-box">
+          <span>
+            <a href="mailto:memonfahad142@gmail.com">✉️</a>
+          </span>
+          <p>memonfahad142@gmail.com</p>
+        </div>
+
+        <div class="info-box">
+          <span>
+            <a href="./index.html">
+              <img src="./images/left-arrow.png" alt="Back" />
+            </a>
+          </span>
+          <p>Back to Home</p>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="input-group">
+            <input type="text" id="name" placeholder="Your Name" />
+            <small></small>
+          </div>
+
+          <div class="input-group">
+            <input type="email" id="email" placeholder="Your Email" />
+            <small></small>
+          </div>
+
+          <div class="input-group">
+            <input type="text" id="subject" placeholder="Subject" />
+            <small></small>
+          </div>
+
+          <div class="input-group">
+            <textarea
+              id="message"
+              rows="6"
+              placeholder="Your Message"
+            ></textarea>
+
+            <div class="counter"><span id="charCount">0</span>/300</div>
+
+            <small></small>
+          </div>
+          <button type="submit" id="sendBtn">Send Message</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="popup" id="popup">Message Sent Successfully!</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script>
+      const form = document.getElementById("contactForm");
+      const popup = document.getElementById("popup");
+      const message = document.getElementById("message");
+      const charCount = document.getElementById("charCount");
+      const sendBtn = document.getElementById("sendBtn");
+
+      // Initialize EmailJS ONCE
+      emailjs.init("G4qXlogPFe7-u93kR");
+
+      // Character Counter
+      message.addEventListener("input", () => {
+        if (message.value.length > 300) {
+          message.value = message.value.slice(0, 300);
+        }
+
+        charCount.textContent = message.value.length;
+      });
+
+      // Form Submit
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        let valid = true;
+
+        const name = document.getElementById("name");
+        const email = document.getElementById("email");
+        const subject = document.getElementById("subject");
+
+        // Remove extra spaces
+        name.value = name.value.trim();
+        email.value = email.value.trim();
+        subject.value = subject.value.trim();
+        message.value = message.value.trim();
+
+        // Clear previous errors
+        document.querySelectorAll("small").forEach((error) => {
+          error.textContent = "";
+        });
+
+        // Email Validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (name.value === "") {
+          name.nextElementSibling.textContent = "Name is required";
+          valid = false;
+        }
+
+        if (email.value === "") {
+          email.nextElementSibling.textContent = "Email is required";
+          valid = false;
+        } else if (!emailPattern.test(email.value)) {
+          email.nextElementSibling.textContent = "Enter a valid email";
+          valid = false;
+        }
+
+        if (subject.value === "") {
+          subject.nextElementSibling.textContent = "Subject is required";
+          valid = false;
+        }
+
+        if (message.value === "") {
+          message.parentElement.querySelector("small").textContent =
+            "Message is required";
+          valid = false;
+        }
+
+        // Send Email
+        if (valid) {
+          sendBtn.disabled = true;
+          sendBtn.textContent = "Sending...";
+
+          emailjs
+            .send("service_5c236go", "template_1bfh8p9", {
+              name: name.value,
+              email: email.value,
+              subject: subject.value,
+              message: message.value,
+            })
+            .then(() => {
+              popup.textContent = "Message Sent Successfully!";
+              popup.classList.add("show");
+
+              setTimeout(() => {
+                popup.classList.remove("show");
+              }, 3000);
+
+              form.reset();
+              charCount.textContent = "0";
+
+              sendBtn.disabled = false;
+              sendBtn.textContent = "Send Message";
+            })
+            .catch((error) => {
+              popup.textContent = "Failed to Send Message!";
+              popup.classList.add("show");
+
+              setTimeout(() => {
+                popup.classList.remove("show");
+              }, 3000);
+
+              sendBtn.disabled = false;
+              sendBtn.textContent = "Send Message";
+
+              console.error("EmailJS Error:", error);
+            });
+        }
+      });
+    </script>
+  </body>
+</html>

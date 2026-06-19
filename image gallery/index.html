@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Gallery</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Image Gallery</h1>
+
+      <div class="controls">
+        <input
+          type="text"
+          id="searchBox"
+          placeholder="Search Images..."
+          onkeyup="searchImages()"
+        />
+
+        <button onclick="toggleDarkMode()">Dark Mode</button>
+      </div>
+    </header>
+
+    <!-- Filter Buttons -->
+
+    <div class="filter-buttons">
+      <button onclick="filterImages('all')">All</button>
+      <button onclick="filterImages('nature')">Nature</button>
+      <button onclick="filterImages('city')">City</button>
+    </div>
+
+    <!-- Gallery -->
+
+    <div class="gallery">
+      <div class="gallery-item nature">
+        <img src="images/nature.jpg" alt="Mountain" onclick="openLightbox(0)" />
+        <p>Nature View</p>
+      </div>
+
+      <div class="gallery-item nature">
+        <img src="images/nature (2).jpg" alt="Forest" onclick="openLightbox(1)" />
+        <p>Green View</p>
+      </div>
+
+      <div class="gallery-item nature">
+        <img src="images/nature (3).jpg" alt="Lake" onclick="openLightbox(2)" />
+        <p>Beautiful view</p>
+      </div>
+
+      <div class="gallery-item city">
+        <img src="images/city.jpg" alt="City" onclick="openLightbox(3)" />
+        <p>Modern City</p>
+      </div>
+
+      <div class="gallery-item city">
+        <img src="images/city (2).jpg" alt="Building" onclick="openLightbox(4)" />
+        <p>Tall Building</p>
+      </div>
+
+      <div class="gallery-item city">
+        <img src="images/city (3).jpg" alt="Street" onclick="openLightbox(5)" />
+        <p>City View</p>
+      </div>
+
+      <div class="gallery-item city">
+        <img src="images/city (4).jpg" alt="Street" onclick="openLightbox(5)" />
+        <p>City Street</p>
+      </div>
+
+      <div class="gallery-item city">
+        <img src="images/city (5).jpg" alt="Street" onclick="openLightbox(5)" />
+        <p>City Street</p>
+      </div>
+
+    </div>
+
+    
+    <!-- Lightbox -->
+
+    <div class="lightbox" id="lightbox">
+      <span class="close" onclick="closeLightbox()"> &times; </span>
+
+      <span class="prev" onclick="prevImage()"> &#10094; </span>
+
+      <img id="lightboxImage" />
+
+      <div id="counter"></div>
+
+      <span class="next" onclick="nextImage()"> &#10095; </span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

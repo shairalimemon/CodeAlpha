@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Resume</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        background: #f4f7fc;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      /* Header */
+
+      header {
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        color: white;
+        text-align: center;
+        padding: 80px 20px;
+      }
+
+      header h1 {
+        font-style: italic;
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+
+      header p {
+        font-size: 1.2rem;
+      }
+
+      /* Resume Container */
+
+      .resume-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+      }
+
+      /* Card */
+
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .card h2 {
+        color: #2563eb;
+        margin-bottom: 15px;
+      }
+
+      /* Skills */
+
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .skill {
+        background: #2563eb;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+      }
+
+      /* Buttons */
+
+      .btn-container {
+        text-align: center;
+        margin: 30px 0;
+      }
+
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        background: #2563eb;
+        color: white;
+        padding: 12px 25px;
+        margin: 10px;
+        border-radius: 8px;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-3px);
+      }
+      
+
+      /* Footer */
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        background: #1e3a8a;
+        color: white;
+      }
+
+      /* Scroll Animation */
+
+      .hidden {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+      }
+
+      .show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Responsive */
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2.2rem;
+        }
+
+        .resume-container {
+          padding: 15px;
+        }
+
+        .card {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Shair Ali Memon</h1>
+
+      <p>Frontend Web Developer</p>
+    </header>
+
+    <div class="resume-container">
+      <div class="btn-container">
+        <!-- Replace with your actual PDF path -->
+
+        <a href="./portfolio/images/resume (2).jpg" target="_blank" class="btn">
+          View CV
+        </a>
+
+        <a href="./portfolio/images/resume (2).jpg" download class="btn">
+          Download CV
+        </a>
+
+        <a href="index.html" class="btn"> Back to Home </a>
+      </div>
+
+      <!-- About -->
+
+      <div class="card hidden">
+        <h2>About Me</h2>
+
+        <p>
+          Frontend Web Developer passionate about building responsive and modern
+          websites using HTML, CSS, JavaScript and Bootstrap. I enjoy creating
+          clean user interfaces and continuously improving my web development
+          skills.
+        </p>
+      </div>
+
+      <!-- Education -->
+
+      <div class="card hidden">
+        <h2>Education</h2>
+
+        <p>
+          BS Information Technology <br />
+          Sindh Agriculture University TandoJam<br />
+          Expected Graduation: 2027
+        </p>
+      </div>
+
+      <!-- Skills -->
+
+      <div class="card hidden">
+        <h2>Skills</h2>
+
+        <div class="skills">
+          <span class="skill">HTML5</span>
+          <span class="skill">CSS3</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">Bootstrap</span>
+          <!-- <span class="skill">React</span> -->
+          <span class="skill">Git</span>
+          <span class="skill">GitHub</span>
+          <span class="skill">MySQL</span>
+        </div>
+      </div>
+
+      <!-- Projects -->
+
+      <div class="card hidden">
+        <h2>Projects</h2>
+
+        <ul>
+          <li>Clothing Brand Website</li>
+          <li>Personal Portfolio Website</li>
+          <li>Contact Form with EmailJS</li>
+          <li>TO DO Web Application</li>
+        </ul>
+      </div>
+ 
+      <!-- Contact -->
+
+      <div class="card hidden">
+        <h2>Contact Information</h2>
+
+        <p>Email: memonshair@gmail.com</p>
+        <p>Phone: +92 3153506865</p>
+        <a style="text-decoration: none; color: #333;" href="https://github.com/shairalimemon" target="_blank">
+          <p>GitHub:https://github.com/shairalimemon</p></a
+        >
+
+        <a style="text-decoration: none; color: #333;"
+          href="https://www.linkedin.com/in/shair-ali-memon-365190291/"
+          target="_blank"
+          ><p>
+            LinkedIn:https://www.linkedin.com/in/shair-ali-memon-365190291/
+          </p></a
+        >
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2026 Shair Ali Memon | Portfolio Resume</p>
+    </footer>
+
+    <script>
+      // Scroll Animation
+
+      const hiddenElements = document.querySelectorAll(".hidden");
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      });
+
+      hiddenElements.forEach((el) => {
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>
